@@ -1,4 +1,5 @@
-* {
-  padding: 0px;
-  margin: 0px;
+/* Clean slate for modern UI */
+body {
+  margin: 0;
+  padding: 0;
 }

@@ -1,224 +1,265 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, Download } from "lucide-react";
+import Typewriter from "typewriter-effect";
 import About from "./About";
 import Projects from "./Projects";
 import Skill from "./Skill";
 import Contact from "./Contact";
 import Footer from "./Footer";
-import { BsGithub, BsFillEnvelopeAtFill, BsLinkedin } from "react-icons/bs";
-import Typewriter from "typewriter-effect";
-import "./style/home.css";
 import WorkExperience from "./WorkExperience";
+import Services from "./Services";
+import Testimonials from "./Testimonials";
+import Stats from "./Stats";
+import BackToTop from "./BackToTop";
+import Process from "./Process";
+import Resume from "./Resume";
 
 const Home = () => {
-  const getresume = () => {
-    const url = "/NIRBHAY VERMA RT.pdf";
-    window.open(url, "_blank");
+  const getResume = () => {
+    // Scrolls to the Dynamic Resume section instead of opening a hardcoded PDF
+    const resumeSection = document.getElementById("resume-section");
+    if (resumeSection) {
+      resumeSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
   };
 
   return (
-    <>
-      <div className="home-main-div" id="home">
-        <div className="d-flex justify-content-end pe-4">
-          <a
-            href="https://www.linkedin.com/in/nirbhay-verma-441695217/"
-            target="blank"
-          >
-            <BsLinkedin className="m-2 fs-3 text-primary" />
-          </a>
+    <div className="bg-main">
+      <BackToTop />
+      
+      {/* Hero Section */}
+      <section id="home" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: '10%', left: '5%', width: '300px', height: '300px', background: 'var(--primary)', filter: 'blur(100px)', opacity: 0.1, zIndex: 0 }} className="animate-blob"></div>
+        <div style={{ position: 'absolute', bottom: '10%', right: '5%', width: '300px', height: '300px', background: 'var(--accent)', filter: 'blur(100px)', opacity: 0.1, zIndex: 0 }} className="animate-blob"></div>
 
-          <a href="https://github.com/i-nirbhay10" target="blank">
-            <BsGithub className="m-2 fs-3 text-light " />
-          </a>
-          <a href="mailto:nirbhayverma10@gmail.com" target="blank">
-            <BsFillEnvelopeAtFill className="m-2 fs-3 text-danger" />
-          </a>
-        </div>
-        <div className="d-lg-flex justify-content-between align-items-center">
-          <div className="intro-div ">
-            <div className="fs-1">
-              <h1>
-                Hi,
-                <span>👋</span>I am Nirbhay Verma
-              </h1>
-              <h4 className="d-flex">
-                <span>And I am &nbsp; </span>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+          <div className="grid grid-2" style={{ alignItems: 'center' }}>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              <motion.span variants={itemVariants} className="text-gradient" style={{ fontWeight: 600, fontSize: '1.25rem', marginBottom: '1rem', display: 'block' }}>
+                React Native Developer
+              </motion.span>
+              
+              <motion.h1 variants={itemVariants} style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', lineHeight: 1.1, marginBottom: '1.5rem' }}>
+                Building Modern, <br />
+                <span className="text-gradient">Scalable Mobile Apps.</span>
+              </motion.h1>
 
-                <span className="text-info">
-                  <Typewriter
-                    options={{
-                      strings: [
-                        "Full-Stack Developer",
-                        "React.js & React Native Specialist",
-                        "Web & Mobile App Developer",
-                        "Building Scalable Solutions",
-                      ],
-                      autoStart: true,
-                      loop: true,
-                    }}
-                  />
-                </span>
-              </h4>
-            </div>
-            <p className="mt-4">
-              I am a dedicated full-stack web developer with a passion for
-              building efficient, scalable, and user-centered web applications.
-              With a strong foundation in both front-end and back-end
-              technologies, I specialize in crafting seamless digital
-              experiences using JavaScript, HTML, CSS, and a wide range of
-              frameworks and libraries. My expertise spans across developing
-              responsive interfaces and robust back-end systems, ensuring each
-              application not only looks great but performs exceptionally. I’m
-              driven by a commitment to creating solutions that are both
-              scalable and user-friendly, bringing both technical precision and
-              creativity to every project I undertake.
-            </p>
-            <div className="d-flex justify-content my-2 mt-4">
-              <button className="res-button" onClick={getresume}>
-                Get Resume
-              </button>
-            </div>
-          </div>
+              <motion.div variants={itemVariants} style={{ fontSize: '1.5rem', color: 'var(--text-secondary)', marginBottom: '2rem', height: '3.5rem' }}>
+                <Typewriter
+                  options={{
+                    strings: [
+                      "React Native Specialist",
+                      "Android & iOS Developer",
+                      "UI/UX Focused",
+                      "Performance Minded",
+                    ],
+                    autoStart: true,
+                    loop: true,
+                    delay: 50,
+                  }}
+                />
+              </motion.div>
 
-          <div className="img-div mb-3">
-            <div className="image-container">
-              <img className="image" src="myimg.jpeg" alt="Nirbhay img" />
-            </div>
-          </div>
-        </div>
-      </div>
+              <motion.p variants={itemVariants} style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '600px', marginBottom: '2.5rem' }}>
+                Currently building production-scale apps at <strong>Devout Growth Media</strong>. Focused on clean code, seamless user experiences, and efficient app architecture.
+              </motion.p>
 
-      {/* about part */}
+              <motion.div variants={itemVariants} style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+                <button onClick={getResume} className="btn-primary">
+                  View Resume <Download size={18} />
+                </button>
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                  <SocialIcon href="https://github.com/i-nirbhay10" icon={<Github size={22} />} color="#fff" />
+                  <SocialIcon href="https://www.linkedin.com/in/nirbhay-verma-441695217/" icon={<Linkedin size={22} />} color="#0a66c2" />
+                  <SocialIcon href="mailto:nirbhayverma10@gmail.com" icon={<Mail size={22} />} color="#ea4335" />
+                </div>
+              </motion.div>
+            </motion.div>
 
-      <div id="about">
-        <About />
-      </div>
-      {/* aWorkExperience part */}
-
-      <div id="WorkExperience">
-        <WorkExperience />
-      </div>
-      {/* skill part */}
-
-      <div id="skills">
-        <Skill />
-      </div>
-
-      <div id="project">
-        <h4 className="text-center p-5 ">My projects</h4>
-        <div className="find">
-          <div className="d-flex flex-wrap justify-content-center gap-5 ">
-            <div className=" ">
-              <Projects
-                proname={"Healthcare Mobail App"}
-                // gitlink={"https://github.com/i-nirbhay10"}
-                discrip={
-                  "I’ve been working on an app as part of an assignment, and I’m thrilled to showcase some of the key features I’ve implemented."
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/posts/nirbhay-verma-441695217_appdevelopment-cloudinary-backendintegration-activity-7251495165993893888-9CqG?utm_source=share&utm_medium=member_desktop"
-                }
-              />
-            </div>
-            <div className=" ">
-              <Projects
-                proname={"Portfolio Mobile App"}
-                // gitlink={"https://github.com/i-nirbhay10"}
-                discrip={
-                  "My Personal Portfolio App crafted with passion and powered by React Native!"
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/posts/nirbhay-verma-441695217_reactnative-mobiledevelopment-portfolioapp-activity-7175431324919345153-uBvR?utm_source=share&utm_medium=member_desktop"
-                }
-              />
-            </div>
-            <div className=" ">
-              <Projects
-                proname={"Wiregram Web App"}
-                gitlink={"https://github.com/i-nirbhay10/inataDeploy"}
-                discrip={
-                  "Developed a dynamic Instagram clone using the MERN stack. Achieved a secure user authentication system with Google OAuth."
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/posts/nirbhay-verma-441695217_webdevelopment-instagramclone-techjourney-activity-7117769366468780032-V30H?utm_source=share&utm_medium=member_desktop"
-                }
-              />
-            </div>
-            <div className=" ">
-              <Projects
-                proname={"Analytical Dashboard"}
-                gitlink={"https://github.com/i-nirbhay10/openin"}
-                discrip={
-                  "Designed and developed a high-fidelity web application focused on product analytics Integrated secure Google Authentication for user access control and implemented interactive Chart JS features for insightful data visualization"
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/posts/nirbhay-verma-441695217_webdevelopment-projectshowcase-reactjs-activity-7109788603588751360-ARsY?utm_source=share&utm_medium=member_desktop"
-                }
-              />
-            </div>
-            <div className="  ">
-              <Projects
-                proname={"Mern-app"}
-                gitlink={"https://github.com/i-nirbhay10/MERN_Project"}
-                discrip={
-                  "I created a MERN web app with signup and signin functionality. Users can securely register and login, providing their information. The app then creates a personalized dashboard, allowing users to access and manage their data efficiently."
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/in/nirbhay-verma-441695217/"
-                }
-              />
-            </div>
-            <div className=" ">
-              <Projects
-                proname={"Weather-app"}
-                gitlink={"https://github.com/i-nirbhay10/weather-info"}
-                discrip={
-                  "I developed a React-based weather web app that integrates with a weather API. This app provides users with real-time weather information for any location. With a sleek interface, it delivers accurate and up-to-date weather forecasts for an enhanced user experience."
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/in/nirbhay-verma-441695217/"
-                }
-              />
-            </div>
-            <div className=" ">
-              <Projects
-                proname={"News-app"}
-                gitlink={"https://github.com/i-nirbhay10/news-app"}
-                discrip={
-                  "I built a React-based news web app that leverages a news API to provide users with real-time access to diverse news articles. It offers a user-friendly interface and keeps users informed with up-to-date news from various sources."
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/in/nirbhay-verma-441695217/"
-                }
-              />
-            </div>
-            <div className=" ">
-              <Projects
-                proname={"Portfolio"}
-                gitlink={"https://github.com/i-nirbhay10/nv-portfolio"}
-                discrip={
-                  "I built my portfolio website using the MERN stack, featuring a contact form for seamless communication. With a modern and intuitive design, my portfolio showcases my skills, projects, and achievements while enabling visitors to connect with me easily."
-                }
-                linkedinlink={
-                  "https://www.linkedin.com/in/nirbhay-verma-441695217/"
-                }
-              />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              style={{ display: 'flex', justifyContent: 'center' }}
+            >
+              <div className="hero-image-wrapper">
+                <img 
+                  src="myimg.jpeg" 
+                  alt="Nirbhay" 
+                  style={{ 
+                    width: '100%', 
+                    maxWidth: '400px', 
+                    borderRadius: '2rem',
+                    boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+                    border: '1px solid rgba(255,255,255,0.1)'
+                  }} 
+                />
+              </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* contect part */}
+      <div className="sections-container" style={{ background: 'var(--bg-secondary)', borderRadius: '3rem 3rem 0 0', position: 'relative', zIndex: 2, marginTop: '-3rem', padding: '2rem 0' }}>
+        
+        <Stats />
 
-      <div id="contact">
-        <Contact />
-      </div>
+        <section id="about">
+          <About />
+        </section>
 
-      {/* footer part */}
+        <section id="services">
+          <Services />
+        </section>
 
-      <div>
+        <section id="process">
+          <Process />
+        </section>
+
+        <section id="WorkExperience">
+          <WorkExperience />
+        </section>
+
+        <section id="skills">
+          <Skill />
+        </section>
+
+        <section id="project">
+          <div className="container">
+            <h2 className="section-title">Featured Projects</h2>
+            <div className="grid grid-3">
+              <ProjectWrapper />
+            </div>
+          </div>
+        </section>
+
+        <Resume />
+
+        <section id="testimonials">
+          <Testimonials />
+        </section>
+
+        <section id="contact">
+          <Contact />
+        </section>
+
         <Footer />
       </div>
-    </>
+
+      <style>{`
+        .hero-image-wrapper {
+          position: relative;
+          padding: 1rem;
+        }
+        .hero-image-wrapper::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border: 2px solid var(--primary);
+          border-radius: 2.5rem;
+          z-index: -1;
+          transform: translate(20px, 20px);
+          opacity: 0.3;
+        }
+        @media (max-width: 768px) {
+          .grid-2 { grid-template-columns: 1fr; gap: 4rem; }
+          .grid-3 { grid-template-columns: 1fr; }
+          .section-title { font-size: 2rem; }
+        }
+      `}</style>
+    </div>
   );
+};
+
+const SocialIcon = ({ href, icon, color }) => (
+  <a 
+    href={href} 
+    target="_blank" 
+    rel="noreferrer"
+    style={{ 
+      color: 'var(--text-secondary)', 
+      transition: 'var(--transition)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }}
+    onMouseEnter={(e) => e.currentTarget.style.color = color}
+    onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
+  >
+    {icon}
+  </a>
+);
+
+const ProjectWrapper = () => {
+    const projects = [
+        {
+          name: "WENS Force",
+          desc: "Workforce management solution for operations and team productivity. Real-time tracking and team coordination.",
+          external: "https://play.google.com/store/apps/details?id=com.wensforceportal.wensforce",
+          role: "React Native Developer",
+          tech: "Firebase, REST APIs"
+        },
+        {
+          name: "BookByBobis",
+          desc: "Modern event discovery and booking platform for concerts and live experiences. Secure payment integration.",
+          external: "https://play.google.com/store/apps/details?id=com.bookbybobis",
+          appleLink: "https://apps.apple.com/in/app/bookbybobis/id6760219745",
+          role: "React Native Developer",
+          tech: "Node.js, SabPaisa"
+        },
+        {
+          name: "Bobis Entry",
+          desc: "Entry management system for event organizers. High-speed QR scanning and real-time validation.",
+          external: "https://play.google.com/store/apps/details?id=com.bobisentry",
+          role: "React Native Developer",
+          tech: "React Native, APIs"
+        },
+        {
+          name: "Vote Sure",
+          desc: "Privacy-first survey platform with secure backend and zero data collection policy.",
+          git: "https://github.com/i-nirbhay10",
+          role: "Full Stack Developer",
+          tech: "Node.js, MongoDB"
+        },
+        {
+          name: "Saultee",
+          desc: "Business Super App (In Progress) integrating marketing, content, and automation tools.",
+          role: "Lead Developer",
+          tech: "Scalable Architecture"
+        }
+    ];
+
+    return projects.map((p, i) => (
+        <Projects 
+            key={i}
+            proname={p.name}
+            discrip={p.desc}
+            gitlink={p.git}
+            linkedinlink={p.external}
+            appleLink={p.appleLink}
+            role={p.role}
+        />
+    ));
 };
 
 export default Home;

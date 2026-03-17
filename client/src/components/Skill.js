@@ -1,68 +1,123 @@
-import { useState } from "react";
-import "./style/skills.css";
+import React from "react";
+import { motion } from "framer-motion";
 
 const Skill = () => {
-  const SkillDisplay = ({ name, percent }) => (
-    <div className="pb-2 md:me-5">
-      <div className="skill-name">{name}</div>
-      <div className="progress-bar">
-        <div className="progress" style={{ width: `${percent}%` }}></div>
-      </div>
-      <div className="progress-percentage d-flex justify-content-end">
-        {percent >= 80
-          ? "Professional"
-          : percent <= 50
-          ? "Beginner"
-          : "Average"}
-      </div>
-    </div>
-  );
-
-  const [showMore, setShowMore] = useState(false);
-
-  const toggleShowMore = () => setShowMore((prev) => !prev);
-
-  const skillsData = [
-    { skill: "React", progress: 90 },
-    { skill: "React Native", progress: 90 },
-    { skill: "Node", progress: 80 },
-    { skill: "MongoDb", progress: 75 },
-    { skill: "JavaScript", progress: 80 },
-    { skill: "HTML", progress: 90 },
-    { skill: "CSS", progress: 80 },
-    { skill: "JSON", progress: 84 },
-    { skill: "NPM", progress: 90 },
-    { skill: "REST APIs", progress: 80 },
-    { skill: "React Hooks", progress: 75 },
-    { skill: "Redux js", progress: 84 },
-    { skill: "Context APIs", progress: 90 },
-    { skill: "Front-End Development", progress: 80 },
-    { skill: "Back-End Development", progress: 80 },
-    { skill: "Databases", progress: 84 },
-    { skill: "NoSQL", progress: 90 },
-    { skill: "C Language", progress: 80 },
-    { skill: "C++", progress: 75 },
-    { skill: "Object-Oriented Programming", progress: 60 },
-    { skill: "Python Programming", progress: 49 },
+  const categories = [
+    {
+      title: "Mobile Development",
+      skills: ["React Native (Expo & CLI)"]
+    },
+    {
+      title: "Frontend",
+      skills: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Redux"]
+    },
+    {
+      title: "Backend",
+      skills: ["Node.js", "Express.js", "REST APIs", "JWT Authentication"]
+    },
+    {
+      title: "Database",
+      skills: ["MongoDB", "Firebase", "MySQL"]
+    },
+    {
+      title: "Tools & Technologies",
+      skills: ["Git", "GitHub", "Netlify", "Render", "Google Authentication"]
+    },
+    {
+      title: "Programming Languages",
+      skills: ["C", "C++", "Python"]
+    }
   ];
 
-  const visibleSkills = showMore ? skillsData : skillsData.slice(0, 8);
+  const topSkills = [
+    { name: "React Native", progress: 95, color: "var(--primary)" },
+    { name: "React.js", progress: 90, color: "var(--secondary)" },
+    { name: "Node.js", progress: 85, color: "var(--accent)" },
+    { name: "JavaScript", progress: 90, color: "#f7df1e" },
+  ];
 
   return (
-    <div className="skills-container">
-      <h2 className="text-center">Skills</h2>
-      <div className="row">
-        {visibleSkills.map((item, index) => (
-          <div className="col-md-4" key={index}>
-            <SkillDisplay name={item.skill} percent={item.progress} />
+    <div className="container">
+      <h2 className="section-title">Technical Skills</h2>
+      
+      <div className="grid grid-2" style={{ gap: '2rem', marginBottom: '4rem' }}>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="glass-card"
+          style={{ padding: '2.5rem' }}
+        >
+          <h3 style={{ marginBottom: '2rem' }}>Proficiency</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            {topSkills.map((skill, i) => (
+              <div key={i}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+                  <span style={{ fontWeight: 600 }}>{skill.name}</span>
+                  <span style={{ color: 'var(--text-muted)' }}>{skill.progress}%</span>
+                </div>
+                <div style={{ height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${skill.progress}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.2 }}
+                    style={{ height: '100%', background: skill.color, boxShadow: `0 0 10px ${skill.color}44` }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
+        </motion.div>
+
+        <div className="grid-mobile-1" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          {categories.slice(0, 3).map((cat, i) => (
+            <SkillCategory key={i} title={cat.title} skills={cat.skills} />
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-3" style={{ gap: '2rem' }}>
+        {categories.slice(3).map((cat, i) => (
+          <SkillCategory key={i} title={cat.title} skills={cat.skills} />
         ))}
       </div>
-      <button onClick={toggleShowMore} className="show-more-button ms-auto">
-        {showMore ? "Show Less" : "Show More"}
-      </button>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .section-title { margin-bottom: 2rem; }
+          .grid-mobile-1 { gap: 1.5rem !important; }
+        }
+      `}</style>
     </div>
   );
 };
+
+const SkillCategory = ({ title, skills }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 10 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+  >
+    <h4 style={{ marginBottom: '1rem', color: 'var(--primary)' }}>{title}</h4>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+      {skills.map((skill, i) => (
+        <span
+          key={i}
+          style={{
+            padding: '0.5rem 1rem',
+            background: 'rgba(255,255,255,0.05)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            borderRadius: '2rem',
+            fontSize: '0.85rem',
+            color: 'var(--text-secondary)'
+          }}
+        >
+          {skill}
+        </span>
+      ))}
+    </div>
+  </motion.div>
+);
 
 export default Skill;
