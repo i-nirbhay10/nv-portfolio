@@ -14,17 +14,17 @@ const Skill = () => {
     },
     {
       idx: "02",
-      title: "Frontend & Mobile",
-      subtitle: "Web, cross-platform & native interfaces",
+      title: "Frontend, Mobile & Desktop",
+      subtitle: "Web, cross-platform mobile & desktop shells",
       icon: <Layout size={18} />,
-      skills: ["React.js", "Next.js", "React Native", "React Navigation", "HTML5", "CSS3", "Tailwind CSS"],
+      skills: ["React.js", "Next.js", "React Native", "Electron", "Capacitor", "Redux Toolkit", "Tailwind CSS"],
     },
     {
       idx: "03",
       title: "Backend & APIs",
       subtitle: "Real-time & authenticated services",
       icon: <Server size={18} />,
-      skills: ["Node.js", "Express.js", "REST APIs", "Socket.IO", "Prisma ORM", "JWT", "OAuth"],
+      skills: ["Node.js", "Express.js", "REST APIs", "Socket.IO", "Prisma ORM", "JWT & Cookies", "OAuth & RBAC"],
     },
     {
       idx: "04",
@@ -35,10 +35,10 @@ const Skill = () => {
     },
     {
       idx: "05",
-      title: "Cloud & Services",
-      subtitle: "Payments, messaging & location",
+      title: "Cloud, Payments & APIs",
+      subtitle: "Billing, proxies, messaging & maps",
       icon: <Cloud size={18} />,
-      skills: ["Firebase Auth", "Cloud Messaging (FCM)", "Payment Gateways", "Google Maps"],
+      skills: ["Razorpay", "PhonePe & SabPaisa", "Firebase (Auth & FCM)", "Google Maps", "ScrapingBee & ScraperAPI"],
     },
     {
       idx: "06",
@@ -49,10 +49,19 @@ const Skill = () => {
     },
     {
       idx: "07",
-      title: "Tools & Release",
-      subtitle: "CI/CD, native builds & app stores",
+      title: "Tools, Release & Engineering Practices",
+      subtitle: "Packaging, CI/CD & production reliability",
       icon: <Wrench size={18} />,
-      skills: ["Git", "GitHub", "CI/CD", "Postman", "Android Studio", "Xcode", "Google Play Store", "Apple App Store"],
+      skills: [
+        "Git & GitHub",
+        "CI/CD",
+        "Android Studio & Xcode",
+        "Google Play & App Store",
+        "Root-Cause Debugging",
+        "Fallback Architecture",
+        "State Synchronization",
+        "Desktop Packaging",
+      ],
       wide: true,
     },
   ];

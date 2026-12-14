@@ -14,10 +14,21 @@ import BackToTop from "./BackToTop";
 import Process from "./Process";
 import Resume from "./Resume";
 import TechMarquee from "./TechMarquee";
+import ProjectDrawer from "./ProjectDrawer";
+import { PROJECTS_DATA } from "../data/projects";
+
+const PROJECT_FILTERS = ["All", "SaaS & Desktop", "Enterprise", "Mobile"];
 
 const Home = ({ introDone = true }) => {
   const heroRef = useRef(null);
   const [heroCursor, setHeroCursor] = useState({ x: 0, y: 0, active: false });
+  const [activeProject, setActiveProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === activeFilter);
 
   // Subtle architectural spring tilt for editorial portrait
   const portraitX = useMotionValue(0);
@@ -293,21 +304,60 @@ const Home = ({ introDone = true }) => {
               <div>
                 <span className="section-index">05 / SELECTED WORK</span>
                 <h2 className="section-title">
-                  Products built &amp;{" "}
+                  Detailed case{" "}
                   <span className="font-serif-italic" style={{ color: "var(--primary)" }}>
-                    shipped.
+                    studies.
                   </span>
                 </h2>
               </div>
               <p className="section-lead">
-                From SaaS desktop platforms and EV charging ecosystems to consumer apps published on Google Play and the Apple App Store.
+                Click any project to inspect its architecture, development milestones, and toughest technical debugging challenges.
               </p>
             </div>
+
+            {/* Domain Filter Bar */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem", marginBottom: "2rem" }}>
+              {PROJECT_FILTERS.map((filter) => {
+                const isActive = activeFilter === filter;
+                const count =
+                  filter === "All"
+                    ? PROJECTS_DATA.length
+                    : PROJECTS_DATA.filter((p) => p.category === filter).length;
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setActiveFilter(filter)}
+                    className={`filter-pill ${isActive ? "filter-pill-active" : ""}`}
+                  >
+                    <span>{filter}</span>
+                    <span style={{ opacity: 0.65 }}>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="grid grid-3">
-              <ProjectWrapper />
+              {filteredProjects.map((p, i) => (
+                <Projects
+                  key={p.id}
+                  index={i}
+                  proname={p.name}
+                  discrip={p.desc}
+                  gitlink={p.git}
+                  linkedinlink={p.external}
+                  appleLink={p.appleLink}
+                  role={p.role}
+                  tech={p.tech.slice(0, 5)}
+                  badge={p.badge}
+                  onSelect={() => setActiveProject(p)}
+                />
+              ))}
             </div>
           </div>
         </section>
+
+        <ProjectDrawer project={activeProject} onClose={() => setActiveProject(null)} />
 
         <Resume />
 
@@ -381,6 +431,29 @@ const Home = ({ introDone = true }) => {
           align-items: flex-end;
           padding: 0.9rem 0.25rem 0.2rem;
         }
+        .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          padding: 0.5rem 0.95rem;
+          border-radius: 999px;
+          background: var(--bg-surface);
+          color: var(--text-secondary);
+          border: 1px solid var(--glass-border);
+          cursor: pointer;
+          transition: var(--transition);
+        }
+        .filter-pill:hover {
+          border-color: rgba(244, 241, 234, 0.28);
+          color: var(--text-primary);
+        }
+        .filter-pill-active {
+          background: rgba(255, 77, 45, 0.14);
+          border-color: var(--primary);
+          color: var(--text-primary);
+        }
         @media (max-width: 960px) {
           .hero-editorial-grid {
             grid-template-columns: 1fr;
@@ -419,71 +492,5 @@ const SocialLink = ({ href, icon, label }) => (
     <span>{label}</span>
   </a>
 );
-
-const ProjectWrapper = () => {
-  const projects = [
-    {
-      name: "Instagram Analytics Studio",
-      desc: "Founded a hybrid SaaS product for Instagram profile analytics and public data extraction, pairing a local scraping engine with cloud-hosted SaaS workflows and a desktop application.",
-      role: "Founder & Full-Stack Engineer",
-      tech: ["Electron", "Next.js", "Node.js", "Express.js", "SaaS"],
-      badge: "SaaS Product",
-    },
-    {
-      name: "Saultee",
-      desc: "Spearheading a multi-service business super app — defining scalable system architecture, technical direction, backend design, and coordinating cross-functional teams.",
-      role: "Lead Engineer",
-      tech: ["React Native", "Node.js", "REST APIs", "Architecture"],
-      badge: "Super App",
-    },
-    {
-      name: "Jouls Connect",
-      desc: "EV charging and station management platform supporting Home & Out-of-Home modes with QR initiation, automated session billing (duration/kWh), PhonePe payments, and Google Maps navigation.",
-      role: "Software Engineer",
-      tech: ["Mobile", "Node.js", "PhonePe", "Google Maps", "QR"],
-      badge: "EV Platform",
-    },
-    {
-      name: "BookByBobis",
-      desc: "Event discovery and ticket-booking app (Android & iOS) featuring real-time event management, SabPaisa payment gateway, OTP authentication, and multi-tier RBAC backend.",
-      external: "https://play.google.com/store/apps/details?id=com.bookbybobis",
-      appleLink: "https://apps.apple.com/in/app/bookbybobis/id6760219745",
-      role: "Full-Stack & Mobile Engineer",
-      tech: ["Android & iOS", "Node.js", "SabPaisa", "OTP", "RBAC"],
-      badge: "Play & App Store",
-    },
-    {
-      name: "WENS Force",
-      desc: "Workforce management solution for field operations and team productivity featuring real-time tracking, push notifications, and operational workflows.",
-      external: "https://play.google.com/store/apps/details?id=com.wensforceportal.wensforce",
-      role: "Software Engineer",
-      tech: ["Mobile", "Firebase", "REST APIs"],
-      badge: "Live on Play Store",
-    },
-    {
-      name: "Bobis Entry",
-      desc: "High-speed QR scanning and real-time ticket validation system built for event organizers to manage seamless venue access control.",
-      external: "https://play.google.com/store/apps/details?id=com.bobisentry",
-      role: "Software Engineer",
-      tech: ["Mobile", "QR Workflows", "REST APIs"],
-      badge: "Live on Play Store",
-    },
-  ];
-
-  return projects.map((p, i) => (
-    <Projects
-      key={i}
-      index={i}
-      proname={p.name}
-      discrip={p.desc}
-      gitlink={p.git}
-      linkedinlink={p.external}
-      appleLink={p.appleLink}
-      role={p.role}
-      tech={p.tech}
-      badge={p.badge}
-    />
-  ));
-};
 
 export default Home;

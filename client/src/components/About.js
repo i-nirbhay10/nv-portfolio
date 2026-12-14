@@ -48,22 +48,22 @@ const About = () => {
         >
           <p
             style={{
-              fontSize: "1.22rem",
+              fontSize: "1.2rem",
               color: "var(--text-primary)",
-              marginBottom: "1.5rem",
+              marginBottom: "1.4rem",
               lineHeight: 1.65,
               fontFamily: "var(--font-heading)",
               fontWeight: 500,
               letterSpacing: "-0.015em",
             }}
           >
-            I’m a Software Engineer with 3 years of experience designing and shipping production web, mobile, and desktop applications across full-stack, backend, and AI-enabled architectures.
+            I work across the complete software development lifecycle — from product architecture and frontend interfaces to backend APIs, relational &amp; document databases, and troubleshooting complex production issues.
           </p>
-          <p style={{ color: "var(--text-secondary)", marginBottom: "1.4rem", lineHeight: 1.75, fontSize: "0.98rem" }}>
-            I work across TypeScript, JavaScript, Java, Kotlin, and SQL to build scalable REST APIs and real-time Socket.IO features, integrate payment gateways (PhonePe, SabPaisa), Google Maps, Firebase, and LLM-based AI capabilities, and manage relational and document databases including PostgreSQL, MySQL, MongoDB, Firestore, and Supabase.
+          <p style={{ color: "var(--text-secondary)", marginBottom: "1.35rem", lineHeight: 1.75, fontSize: "0.97rem" }}>
+            My engineering experience spans enterprise multi-vendor e-commerce monorepos, subscription SaaS platforms, Android &amp; iOS mobile applications, Electron desktop analytics software, and AI-assisted product architectures — working across TypeScript, JavaScript, Java, Kotlin, SQL, PostgreSQL, Prisma ORM, MongoDB, Supabase, Razorpay, PhonePe, SabPaisa, and LLM capabilities.
           </p>
-          <p style={{ color: "var(--text-secondary)", marginBottom: "2.25rem", lineHeight: 1.75, fontSize: "0.98rem" }}>
-            Currently at <strong style={{ color: "var(--text-primary)", fontWeight: 500 }}>Devout Growth Media Pvt. Ltd.</strong>, I take end-to-end ownership from system design and production debugging through publishing on the Google Play Store and Apple App Store.
+          <p style={{ color: "var(--text-secondary)", marginBottom: "2.15rem", lineHeight: 1.75, fontSize: "0.97rem" }}>
+            Currently at <strong style={{ color: "var(--text-primary)", fontWeight: 500 }}>Devout Growth Media Pvt. Ltd.</strong>, I focus on root-cause debugging, reliable state synchronization, maintainable system design, and shipping production releases to the web, Google Play Store, and Apple App Store.
           </p>
 
           <div

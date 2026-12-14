@@ -3,18 +3,18 @@ import React from "react";
 const items = [
   "TypeScript",
   "Java & Kotlin",
-  "SQL & PostgreSQL",
-  "Node.js & APIs",
+  "PostgreSQL & Prisma",
+  "Node.js & Express 5",
   "Next.js & React",
   "Android & iOS",
+  "Electron & Capacitor",
   "Socket.IO",
   "LLM Integration",
-  "Conversational AI",
+  "Redux Toolkit",
   "MongoDB & Supabase",
-  "Electron SaaS",
-  "Prisma ORM",
+  "Razorpay & PhonePe",
   "Firebase & CI/CD",
-  "Payment Gateways",
+  "Proxy & Extraction",
 ];
 
 const TechMarquee = () => {

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Command } from "lucide-react";
 
-const Nav = () => {
+const Nav = ({ onOpenPalette }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -108,6 +108,18 @@ const Nav = () => {
             </Link>
           ))}
 
+          {onOpenPalette && (
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              title="Open command palette (Ctrl+K)"
+              className="nav-cmd-btn"
+            >
+              <Command size={12} />
+              <span>K</span>
+            </button>
+          )}
+
           <Link
             to="contact"
             smooth={true}
@@ -164,6 +176,24 @@ const Nav = () => {
         .nav-cta:hover {
           background: var(--primary);
           color: #ffffff;
+        }
+        .nav-cmd-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.25rem;
+          padding: 0.42rem 0.65rem;
+          border-radius: 7px;
+          background: var(--bg-surface);
+          border: 1px solid var(--glass-border);
+          color: var(--text-secondary);
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          cursor: pointer;
+          transition: var(--transition);
+        }
+        .nav-cmd-btn:hover {
+          border-color: var(--primary);
+          color: var(--text-primary);
         }
         @media (max-width: 992px) {
           .hidden { display: none !important; }

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { Printer, Mail, Phone, MapPin, Globe } from "lucide-react";
 
 const RESUME_PRINT_STYLES = `
@@ -497,6 +497,12 @@ const Resume = () => {
       });
     });
   };
+
+  useEffect(() => {
+    const onExternalExport = () => handlePrint();
+    window.addEventListener("export-resume-pdf", onExternalExport);
+    return () => window.removeEventListener("export-resume-pdf", onExternalExport);
+  });
 
   return (
     <section id="resume-section" className="resume-outer-section">

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Github, ArrowUpRight, Play, Apple } from "lucide-react";
 import SpotlightCard from "./SpotlightCard";
 
-const Projects = ({ index = 0, proname, gitlink, discrip, linkedinlink, appleLink, role, tech, badge }) => {
+const Projects = ({ index = 0, proname, gitlink, discrip, linkedinlink, appleLink, role, tech, badge, onSelect }) => {
   const isPlayStore = linkedinlink && linkedinlink.includes("play.google.com");
   const techList = Array.isArray(tech)
     ? tech
@@ -22,7 +22,8 @@ const Projects = ({ index = 0, proname, gitlink, discrip, linkedinlink, appleLin
       whileHover={{ y: -5 }}
       spotlightColor="rgba(255, 77, 45, 0.085)"
       tiltIntensity={3.5}
-      style={{ height: "100%", padding: "1.85rem" }}
+      onClick={onSelect}
+      style={{ height: "100%", padding: "1.85rem", cursor: onSelect ? "pointer" : "default" }}
     >
       {/* Top Editorial Index & Badge Row */}
       <div
@@ -87,90 +88,111 @@ const Projects = ({ index = 0, proname, gitlink, discrip, linkedinlink, appleLin
         </div>
       )}
 
-      {/* Action Links */}
-      {(gitlink || linkedinlink || appleLink) && (
-        <div
-          style={{
-            display: "flex",
-            gap: "0.65rem",
-            marginTop: "auto",
-            paddingTop: "1.1rem",
-            borderTop: "1px solid var(--glass-border)",
-            flexWrap: "wrap",
-          }}
-        >
+      {/* Action Footer */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "0.65rem",
+          marginTop: "auto",
+          paddingTop: "1.1rem",
+          borderTop: "1px solid var(--glass-border)",
+          flexWrap: "wrap",
+        }}
+      >
+        <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap" }}>
           {gitlink && (
             <motion.a
               whileHover={{ y: -2 }}
+              onClick={(e) => e.stopPropagation()}
               href={gitlink}
               target="_blank"
               rel="noreferrer"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.45rem",
-                fontSize: "0.8rem",
+                gap: "0.4rem",
+                fontSize: "0.76rem",
                 fontFamily: "var(--font-mono)",
                 fontWeight: 500,
                 color: "var(--text-primary)",
                 background: "var(--bg-accent)",
-                padding: "0.5rem 0.9rem",
-                borderRadius: "8px",
+                padding: "0.45rem 0.85rem",
+                borderRadius: "7px",
                 border: "1px solid var(--glass-border)",
               }}
             >
-              <Github size={14} /> Code
+              <Github size={13} /> Code
             </motion.a>
           )}
           {linkedinlink && (
             <motion.a
               whileHover={{ y: -2 }}
+              onClick={(e) => e.stopPropagation()}
               href={linkedinlink}
               target="_blank"
               rel="noreferrer"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.45rem",
-                fontSize: "0.8rem",
+                gap: "0.4rem",
+                fontSize: "0.76rem",
                 fontFamily: "var(--font-mono)",
                 fontWeight: 500,
                 color: "#0b0b0a",
                 background: "var(--text-primary)",
-                padding: "0.5rem 0.95rem",
-                borderRadius: "8px",
+                padding: "0.45rem 0.85rem",
+                borderRadius: "7px",
               }}
             >
-              {isPlayStore ? <Play size={13} fill="currentColor" /> : <ArrowUpRight size={14} />}
+              {isPlayStore ? <Play size={12} fill="currentColor" /> : <ArrowUpRight size={13} />}
               {isPlayStore ? "Play Store" : "Live"}
             </motion.a>
           )}
           {appleLink && (
             <motion.a
               whileHover={{ y: -2 }}
+              onClick={(e) => e.stopPropagation()}
               href={appleLink}
               target="_blank"
               rel="noreferrer"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.45rem",
-                fontSize: "0.8rem",
+                gap: "0.4rem",
+                fontSize: "0.76rem",
                 fontFamily: "var(--font-mono)",
                 fontWeight: 500,
                 color: "var(--text-primary)",
                 background: "transparent",
-                padding: "0.5rem 0.95rem",
-                borderRadius: "8px",
+                padding: "0.45rem 0.85rem",
+                borderRadius: "7px",
                 border: "1px solid rgba(244, 241, 234, 0.22)",
               }}
             >
-              <Apple size={14} fill="currentColor" />
+              <Apple size={13} fill="currentColor" />
               App Store
             </motion.a>
           )}
         </div>
-      )}
+
+        {onSelect && (
+          <span
+            className="font-mono-meta"
+            style={{
+              fontSize: "0.7rem",
+              color: "var(--primary)",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.25rem",
+              marginLeft: "auto",
+            }}
+          >
+            CASE STUDY <ArrowUpRight size={13} />
+          </span>
+        )}
+      </div>
     </SpotlightCard>
   );
 };
