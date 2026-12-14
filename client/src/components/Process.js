@@ -1,82 +1,80 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Search, PenTool, Code, Rocket } from "lucide-react";
 
 const Process = () => {
   const steps = [
     {
+      num: "01",
       title: "Discovery",
-      desc: "Understanding the product vision, target audience, and core business objectives.",
-      icon: <Search className="text-primary" />
+      desc: "Aligning on product goals, technical constraints, and core operational workflows.",
     },
     {
-      title: "Design",
-      desc: "Creating wireframes and high-fidelity UI designs with a focus on user experience.",
-      icon: <PenTool className="text-secondary" />
+      num: "02",
+      title: "Architecture",
+      desc: "Defining scalable system design, database schemas, API contracts, and user flows.",
     },
     {
-      title: "Development",
-      desc: "Writing clean, scalable code for Android & iOS using React Native and MERN.",
-      icon: <Code className="text-accent" />
+      num: "03",
+      title: "Engineering",
+      desc: "Shipping maintainable full-stack web, mobile, real-time, and AI-enabled systems.",
     },
     {
-      title: "Deployment",
-      desc: "Rigorous testing followed by successful deployment to App Store and Play Store.",
-      icon: <Rocket className="text-primary" />
-    }
+      num: "04",
+      title: "Testing & Release",
+      desc: "Debugging across layers, CI/CD automation, and production releases to web & app stores.",
+    },
   ];
 
   return (
     <div className="container">
-      <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-        <h2 className="section-title">Development Process</h2>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '1rem auto 0' }}>
-          My proven 4-step workflow to transform ideas into high-performance digital products.
-        </p>
-      </div>
+      <div
+        style={{
+          borderTop: "1px solid var(--glass-border)",
+          borderBottom: "1px solid var(--glass-border)",
+          padding: "3rem 0",
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "1rem", marginBottom: "2.5rem" }}>
+          <span className="font-mono-meta" style={{ color: "var(--secondary)" }}>
+            DELIVERY WORKFLOW
+          </span>
+          <span className="font-mono-meta">04-STAGE PRODUCTION CYCLE</span>
+        </div>
 
-      <div className="grid grid-4" style={{ gap: '1.5rem' }}>
-        {steps.map((step, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="glass-card"
-            style={{ padding: '2rem', textAlign: 'center', position: 'relative' }}
-          >
-            <div style={{ 
-              width: '50px', 
-              height: '50px', 
-              borderRadius: '50%', 
-              background: 'rgba(255,255,255,0.05)', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              margin: '0 auto 1.5rem',
-              border: '1px solid rgba(255,255,255,0.1)'
-            }}>
-              {step.icon}
-            </div>
-            <h4 style={{ marginBottom: '0.75rem' }}>{step.title}</h4>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.6' }}>{step.desc}</p>
-            
-            {i < steps.length - 1 && (
-               <div className="md-flex" style={{ position: 'absolute', top: '2.5rem', right: '-1rem', width: '2rem', height: '2px', background: 'rgba(255,255,255,0.1)', zIndex: -1, display: 'none' }}></div>
-            )}
-          </motion.div>
-        ))}
+        <div className="grid grid-4" style={{ gap: "1.5rem" }}>
+          {steps.map((step, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              style={{
+                padding: "1.5rem",
+                background: "var(--bg-surface)",
+                border: "1px solid var(--glass-border)",
+                borderRadius: "12px",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.78rem",
+                  color: "var(--primary)",
+                  display: "block",
+                  marginBottom: "1rem",
+                }}
+              >
+                {step.num}
+              </span>
+              <h4 style={{ fontSize: "1.12rem", marginBottom: "0.6rem" }}>{step.title}</h4>
+              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: 1.65, margin: 0 }}>
+                {step.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
-      <style>{`
-        @media (max-width: 992px) {
-          .grid-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 1.5rem !important; }
-        }
-        @media (max-width: 640px) {
-          .grid-4 { grid-template-columns: 1fr !important; gap: 1rem !important; }
-          .glass-card { padding: 1.5rem !important; }
-        }
-      `}</style>
     </div>
   );
 };

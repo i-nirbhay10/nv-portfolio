@@ -1,90 +1,167 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { GraduationCap, Award, Code2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const About = () => {
   const education = [
     {
       degree: "B.Tech in Information Technology",
-      school: "Dr. Ram Manohar Lohiya Awadh University",
-      year: "2023",
-      score: "77%",
+      school: "Dr. RML Awadh University, Faizabad",
+      year: "2019 – 2023",
     },
     {
-      degree: "Diploma in Computer Science & Engineering",
-      school: "Maharana Pratap Polytechnic",
-      year: "2017",
-      score: "73%",
+      degree: "Diploma in Computer Science and Engineering",
+      school: "Maharana Pratap Polytechnic, Gorakhpur",
+      year: "2017 – 2020",
     },
   ];
 
-  const certifications = [
-    "Programming in Python - NIELIT",
-    "Software Testing - Great Learning",
-    "Web Development - Internshala",
-    "Communication Skills - TCS",
+  const achievements = [
+    "Published and maintained multiple production applications on the Google Play Store and Apple App Store.",
+    "Delivered secure authentication, payment gateway, QR scanning and real-time tracking solutions.",
+    "Built scalable web, mobile, and backend systems serving real-world business operations.",
   ];
 
   return (
     <div className="container">
-      <div className="grid grid-2" style={{ gap: '4rem' }}>
+      <div className="section-header">
+        <div>
+          <span className="section-index">01 / ABOUT</span>
+          <h2 className="section-title">
+            Ownership from architecture{" "}
+            <span className="font-serif-italic" style={{ color: "var(--primary)" }}>
+              through release.
+            </span>
+          </h2>
+        </div>
+        <p className="section-lead">
+          Polyglot software engineering focused on reliability, clean architecture, and shipping products people use daily.
+        </p>
+      </div>
+
+      <div className="grid grid-2" style={{ gap: "3.5rem", alignItems: "start" }}>
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
         >
-          <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 2rem 0' }}>About Me</h2>
-          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-            I’m a passionate <span style={{color: 'var(--primary)'}}>React Native App Developer</span> specializing in building high-performance, scalable mobile applications for both Android and iOS. Currently working at <strong>Devout Growth Media (DG Digital)</strong>, I develop production-ready apps that deliver real-world impact.
+          <p
+            style={{
+              fontSize: "1.22rem",
+              color: "var(--text-primary)",
+              marginBottom: "1.5rem",
+              lineHeight: 1.65,
+              fontFamily: "var(--font-heading)",
+              fontWeight: 500,
+              letterSpacing: "-0.015em",
+            }}
+          >
+            I’m a Software Engineer with 3 years of experience designing and shipping production web, mobile, and desktop applications across full-stack, backend, and AI-enabled architectures.
           </p>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-            With hands-on experience in multiple live applications on the Play Store, I focus on creating seamless user experiences, clean UI designs, and efficient app architectures. I enjoy turning complex ideas into simple, intuitive mobile solutions.
+          <p style={{ color: "var(--text-secondary)", marginBottom: "1.4rem", lineHeight: 1.75, fontSize: "0.98rem" }}>
+            I work across TypeScript, JavaScript, Java, Kotlin, and SQL to build scalable REST APIs and real-time Socket.IO features, integrate payment gateways (PhonePe, SabPaisa), Google Maps, Firebase, and LLM-based AI capabilities, and manage relational and document databases including PostgreSQL, MySQL, MongoDB, Firestore, and Supabase.
           </p>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-            Alongside mobile development, I also have a strong foundation in full-stack technologies, enabling me to build and integrate robust backend systems when required.
+          <p style={{ color: "var(--text-secondary)", marginBottom: "2.25rem", lineHeight: 1.75, fontSize: "0.98rem" }}>
+            Currently at <strong style={{ color: "var(--text-primary)", fontWeight: 500 }}>Devout Growth Media Pvt. Ltd.</strong>, I take end-to-end ownership from system design and production debugging through publishing on the Google Play Store and Apple App Store.
           </p>
-          
-          <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <Code2 className="text-primary" size={40} />
+
+          <div
+            style={{
+              padding: "1.5rem",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--glass-border)",
+              borderRadius: "12px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "1rem",
+            }}
+          >
             <div>
-              <h4 style={{ margin: 0 }}>Mobile Specialist</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0 }}>Building the future of mobile experiences.</p>
+              <span className="font-mono-meta" style={{ color: "var(--primary)", fontSize: "0.7rem" }}>
+                CORE PRINCIPLE
+              </span>
+              <h4 style={{ margin: "0.35rem 0 0.25rem", fontSize: "1.05rem" }}>
+                Production-first engineering
+              </h4>
+              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", margin: 0 }}>
+                Clean systems, fast debugging, and real-world operational scale.
+              </p>
             </div>
+            <ArrowUpRight size={20} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}
         >
+          {/* Key Achievements */}
           <div>
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <GraduationCap className="text-secondary" /> Education
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {education.map((edu, i) => (
-                <div key={i} className="glass-card" style={{ padding: '1.25rem' }}>
-                  <h4 style={{ color: 'var(--primary)', marginBottom: '0.25rem' }}>{edu.degree}</h4>
-                  <p style={{ margin: 0, fontSize: '0.95rem' }}>{edu.school}</p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    <span>{edu.year}</span>
-                    <span>Result: {edu.score}</span>
-                  </div>
+            <span className="font-mono-meta" style={{ display: "block", marginBottom: "1.25rem", color: "var(--secondary)" }}>
+              KEY ACHIEVEMENTS
+            </span>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {achievements.map((item, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: "1rem 0",
+                    borderTop: "1px solid var(--glass-border)",
+                    borderBottom: i === achievements.length - 1 ? "1px solid var(--glass-border)" : "none",
+                    display: "grid",
+                    gridTemplateColumns: "34px 1fr",
+                    gap: "0.75rem",
+                    alignItems: "baseline",
+                  }}
+                >
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--primary)" }}>
+                    0{i + 1}
+                  </span>
+                  <span style={{ fontSize: "0.94rem", color: "var(--text-secondary)", lineHeight: 1.6 }}>
+                    {item}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
+          {/* Education */}
           <div>
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <Award className="text-accent" /> Certifications
-            </h3>
-            <div className="grid grid-2" style={{ gap: '1rem' }}>
-              {certifications.map((cert, i) => (
-                <div key={i} className="glass-card" style={{ padding: '0.75rem 1rem', fontSize: '0.85rem', borderLeft: '3px solid var(--accent)' }}>
-                  {cert}
+            <span className="font-mono-meta" style={{ display: "block", marginBottom: "1.25rem", color: "var(--secondary)" }}>
+              EDUCATION
+            </span>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+              {education.map((edu, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: "1.25rem 1.4rem",
+                    background: "var(--bg-surface)",
+                    border: "1px solid var(--glass-border)",
+                    borderRadius: "12px",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    gap: "1rem",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div>
+                    <h4 style={{ fontSize: "1rem", marginBottom: "0.25rem", color: "var(--text-primary)" }}>
+                      {edu.degree}
+                    </h4>
+                    <p style={{ margin: 0, fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+                      {edu.school}
+                    </p>
+                  </div>
+                  <span className="font-mono-meta" style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>
+                    {edu.year}
+                  </span>
                 </div>
               ))}
             </div>

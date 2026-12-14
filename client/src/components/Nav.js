@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const Nav = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -10,72 +10,76 @@ const Nav = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { name: "Home", to: "home" },
-    { name: "About", to: "about" },
-    { name: "Services", to: "services" },
-    { name: "Experience", to: "WorkExperience" },
-    { name: "Projects", to: "project" },
-    { name: "Resume", to: "resume-section" },
-    { name: "Contact", to: "contact" },
+    { idx: "01", name: "About", to: "about" },
+    { idx: "02", name: "Capabilities", to: "services" },
+    { idx: "03", name: "Experience", to: "WorkExperience" },
+    { idx: "04", name: "Stack", to: "skills" },
+    { idx: "05", name: "Work", to: "project" },
+    { idx: "06", name: "Resume", to: "resume-section" },
   ];
 
   return (
     <nav
       style={{
-        position: 'fixed',
+        position: "fixed",
         top: 0,
         left: 0,
         right: 0,
         zIndex: 1000,
-        padding: isScrolled ? '0.75rem 1rem' : '1.5rem 1rem',
-        backgroundColor: isScrolled ? 'rgba(15, 23, 42, 0.85)' : 'transparent',
-        backdropFilter: isScrolled ? 'blur(16px)' : 'none',
-        borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
-        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
+        padding: isScrolled ? "0.85rem 0" : "1.35rem 0",
+        backgroundColor: isScrolled ? "rgba(11, 11, 10, 0.88)" : "transparent",
+        backdropFilter: isScrolled ? "blur(14px)" : "none",
+        WebkitBackdropFilter: isScrolled ? "blur(14px)" : "none",
+        borderBottom: isScrolled ? "1px solid rgba(244, 241, 234, 0.08)" : "1px solid transparent",
+        transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
       }}
     >
-      {/* Scroll Progress Bar */}
+      {/* Scroll Progress Hairline */}
       <motion.div
         style={{
-          position: 'absolute',
+          position: "absolute",
           bottom: 0,
           left: 0,
           right: 0,
-          height: '2px',
-          background: 'linear-gradient(90deg, var(--primary), var(--accent))',
-          transformOrigin: '0%',
-          scaleX: scrollYProgress
+          height: "1.5px",
+          background: "var(--primary)",
+          transformOrigin: "0%",
+          scaleX: scrollYProgress,
         }}
       />
 
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Link
           to="home"
           spy={true}
           smooth={true}
           offset={-50}
-          duration={400}
-          style={{ 
-            fontSize: '1.5rem', 
-            fontWeight: 800, 
-            cursor: 'pointer',
-            background: 'linear-gradient(135deg, #38bdf8, #c084fc)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
+          duration={450}
+          style={{
+            display: "inline-flex",
+            alignItems: "baseline",
+            gap: "0.15rem",
+            cursor: "pointer",
+            fontFamily: "var(--font-heading)",
+            fontSize: "1.2rem",
+            fontWeight: 700,
+            letterSpacing: "-0.04em",
+            color: "var(--text-primary)",
           }}
         >
-          Nirbhay.dev
+          <span>NIRBHAY</span>
+          <span style={{ color: "var(--primary)", fontSize: "1.4rem", lineHeight: 1 }}>.</span>
         </Link>
 
-        {/* Desktop Menu */}
-        <div style={{ display: 'flex', gap: '1.5rem' }} className="hidden md-flex">
+        {/* Desktop Links */}
+        <div className="hidden md-flex" style={{ display: "flex", alignItems: "center", gap: "1.75rem" }}>
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -83,48 +87,83 @@ const Nav = () => {
               spy={true}
               smooth={true}
               offset={-70}
-              duration={400}
+              duration={450}
               className="nav-link-custom"
-              style={{
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                color: 'var(--text-secondary)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                transition: 'var(--transition)'
-              }}
               activeClass="nav-link-active"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem",
+                fontSize: "0.84rem",
+                fontWeight: 500,
+                cursor: "pointer",
+                color: "var(--text-secondary)",
+                transition: "var(--transition)",
+              }}
             >
-              {link.name}
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", color: "var(--text-muted)" }}>
+                {link.idx}
+              </span>
+              <span>{link.name}</span>
             </Link>
           ))}
+
+          <Link
+            to="contact"
+            smooth={true}
+            offset={-70}
+            duration={450}
+            className="nav-cta"
+          >
+            Let&apos;s Talk <ArrowUpRight size={14} />
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
-        <button 
+        <button
+          type="button"
+          aria-label="Toggle menu"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          style={{ 
-            background: 'rgba(255, 255, 255, 0.05)', 
-            border: '1px solid rgba(255, 255, 255, 0.1)', 
-            color: 'white', 
-            cursor: 'pointer',
-            padding: '0.5rem',
-            borderRadius: '0.5rem',
-            display: 'none'
+          style={{
+            background: "var(--bg-surface)",
+            border: "1px solid var(--glass-border)",
+            color: "var(--text-primary)",
+            cursor: "pointer",
+            padding: "0.55rem",
+            borderRadius: "8px",
+            display: "none",
           }}
           className="mobile-toggle"
         >
-          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          {isMobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
 
       <style>{`
-        .nav-link-custom:hover {
+        .nav-link-custom:hover,
+        .nav-link-active {
+          color: var(--text-primary) !important;
+        }
+        .nav-link-active span:first-child {
           color: var(--primary) !important;
         }
-        .nav-link-active {
-          color: var(--primary) !important;
+        .nav-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.5rem 1rem;
+          border-radius: 999px;
+          background: var(--text-primary);
+          color: #0b0b0a;
+          font-family: var(--font-heading);
+          font-size: 0.82rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: var(--transition);
+        }
+        .nav-cta:hover {
+          background: var(--primary);
+          color: #ffffff;
         }
         @media (max-width: 992px) {
           .hidden { display: none !important; }
@@ -135,28 +174,28 @@ const Nav = () => {
         }
       `}</style>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
             style={{
-              position: 'fixed',
-              top: '80px',
-              right: '1.5rem',
-              width: '250px',
-              background: 'rgba(15, 23, 42, 0.98)',
-              backdropFilter: 'blur(20px)',
-              borderRadius: '1.5rem',
-              padding: '2rem',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-              zIndex: 999
+              position: "fixed",
+              top: "72px",
+              right: "1.25rem",
+              left: "1.25rem",
+              background: "#141311",
+              borderRadius: "14px",
+              padding: "1.5rem",
+              border: "1px solid rgba(244, 241, 234, 0.14)",
+              boxShadow: "0 24px 60px rgba(0, 0, 0, 0.7)",
+              zIndex: 999,
             }}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
@@ -164,20 +203,38 @@ const Nav = () => {
                   spy={true}
                   smooth={true}
                   offset={-70}
-                  duration={400}
+                  duration={450}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  style={{ 
-                    fontSize: '1rem', 
-                    fontWeight: 600, 
-                    cursor: 'pointer',
-                    color: 'var(--text-secondary)',
-                    padding: '0.5rem 0'
-                  }}
                   activeClass="nav-link-active"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.75rem",
+                    fontSize: "1rem",
+                    fontWeight: 500,
+                    cursor: "pointer",
+                    color: "var(--text-secondary)",
+                    padding: "0.45rem 0",
+                    borderBottom: "1px solid rgba(244, 241, 234, 0.06)",
+                  }}
                 >
-                  {link.name}
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--primary)" }}>
+                    {link.idx}
+                  </span>
+                  <span>{link.name}</span>
                 </Link>
               ))}
+              <Link
+                to="contact"
+                smooth={true}
+                offset={-70}
+                duration={450}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="btn-primary"
+                style={{ justifyContent: "center", marginTop: "0.5rem" }}
+              >
+                Let&apos;s Talk <ArrowUpRight size={16} />
+              </Link>
             </div>
           </motion.div>
         )}
