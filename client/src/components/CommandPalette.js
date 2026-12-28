@@ -114,8 +114,9 @@ const CommandPalette = ({ isOpen, onClose, onToggle }) => {
       { id: "nav-exp", group: "Navigate", label: "Go to Experience", hint: "03", icon: <Compass size={15} />, run: () => scrollTo("WorkExperience") },
       { id: "nav-skills", group: "Navigate", label: "Go to Technical Stack", hint: "04", icon: <Compass size={15} />, run: () => scrollTo("skills") },
       { id: "nav-projects", group: "Navigate", label: "Go to Selected Work", hint: "05", icon: <Compass size={15} />, run: () => scrollTo("project") },
-      { id: "nav-resume", group: "Navigate", label: "Go to Curriculum Vitae", hint: "06", icon: <Compass size={15} />, run: () => scrollTo("resume-section") },
-      { id: "nav-contact", group: "Navigate", label: "Go to Contact", hint: "08", icon: <Compass size={15} />, run: () => scrollTo("contact") },
+      { id: "nav-play", group: "Navigate", label: "Go to Let's Play Arena", hint: "06", icon: <Compass size={15} />, run: () => scrollTo("play") },
+      { id: "nav-resume", group: "Navigate", label: "Go to Curriculum Vitae", hint: "07", icon: <Compass size={15} />, run: () => scrollTo("resume-section") },
+      { id: "nav-contact", group: "Navigate", label: "Go to Contact", hint: "09", icon: <Compass size={15} />, run: () => scrollTo("contact") },
     ],
     []
   );

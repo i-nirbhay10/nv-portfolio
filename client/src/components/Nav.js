@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
-import { Menu, X, ArrowUpRight, Command } from "lucide-react";
+import { Menu, X, ArrowUpRight, Command, Gamepad2 } from "lucide-react";
 
 const Nav = ({ onOpenPalette }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -22,7 +22,8 @@ const Nav = ({ onOpenPalette }) => {
     { idx: "03", name: "Experience", to: "WorkExperience" },
     { idx: "04", name: "Stack", to: "skills" },
     { idx: "05", name: "Work", to: "project" },
-    { idx: "06", name: "Resume", to: "resume-section" },
+    { idx: "06", name: "Let's Play", to: "play", highlight: true },
+    { idx: "07", name: "Resume", to: "resume-section" },
   ];
 
   return (
@@ -79,7 +80,7 @@ const Nav = ({ onOpenPalette }) => {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md-flex" style={{ display: "flex", alignItems: "center", gap: "1.75rem" }}>
+        <div className="hidden md-flex" style={{ display: "flex", alignItems: "center", gap: "1.45rem" }}>
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -88,23 +89,36 @@ const Nav = ({ onOpenPalette }) => {
               smooth={true}
               offset={-70}
               duration={450}
-              className="nav-link-custom"
+              className={link.highlight ? "nav-play-pill" : "nav-link-custom"}
               activeClass="nav-link-active"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.35rem",
-                fontSize: "0.84rem",
-                fontWeight: 500,
-                cursor: "pointer",
-                color: "var(--text-secondary)",
-                transition: "var(--transition)",
-              }}
+              style={
+                link.highlight
+                  ? undefined
+                  : {
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.35rem",
+                      fontSize: "0.84rem",
+                      fontWeight: 500,
+                      cursor: "pointer",
+                      color: "var(--text-secondary)",
+                      transition: "var(--transition)",
+                    }
+              }
             >
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", color: "var(--text-muted)" }}>
-                {link.idx}
-              </span>
-              <span>{link.name}</span>
+              {link.highlight ? (
+                <>
+                  <Gamepad2 size={14} style={{ color: "var(--primary)" }} />
+                  <span>{link.name}</span>
+                </>
+              ) : (
+                <>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", color: "var(--text-muted)" }}>
+                    {link.idx}
+                  </span>
+                  <span>{link.name}</span>
+                </>
+              )}
             </Link>
           ))}
 
@@ -194,6 +208,24 @@ const Nav = ({ onOpenPalette }) => {
         .nav-cmd-btn:hover {
           border-color: var(--primary);
           color: var(--text-primary);
+        }
+        .nav-play-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.38rem 0.8rem;
+          border-radius: 999px;
+          background: rgba(255, 77, 45, 0.1);
+          border: 1px solid rgba(255, 77, 45, 0.35);
+          color: var(--text-primary);
+          font-size: 0.82rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: var(--transition);
+        }
+        .nav-play-pill:hover {
+          background: rgba(255, 77, 45, 0.2);
+          border-color: var(--primary);
         }
         @media (max-width: 992px) {
           .hidden { display: none !important; }

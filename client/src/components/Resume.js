@@ -510,7 +510,7 @@ const Resume = () => {
         {/* Web Only Controls */}
         <div className="no-print section-header">
           <div>
-            <span className="section-index">06 / RESUME</span>
+            <span className="section-index">07 / RESUME</span>
             <h2 className="section-title">
               Curriculum{" "}
               <span className="font-serif-italic" style={{ color: "var(--primary)" }}>

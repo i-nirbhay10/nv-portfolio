@@ -30,7 +30,7 @@ const Testimonials = () => {
     <div className="container">
       <div className="section-header">
         <div>
-          <span className="section-index">07 / ENDORSEMENTS</span>
+          <span className="section-index">08 / ENDORSEMENTS</span>
           <h2 className="section-title">
             Colleague{" "}
             <span className="font-serif-italic" style={{ color: "var(--primary)" }}>

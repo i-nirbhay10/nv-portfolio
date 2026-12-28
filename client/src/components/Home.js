@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, Linkedin, Mail, ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowDownRight, ArrowUpRight, FileText, Gamepad2 } from "lucide-react";
 import About from "./About";
 import Projects from "./Projects";
 import Skill from "./Skill";
@@ -15,6 +15,7 @@ import Process from "./Process";
 import Resume from "./Resume";
 import TechMarquee from "./TechMarquee";
 import ProjectDrawer from "./ProjectDrawer";
+import PlayArena from "./PlayArena";
 import { PROJECTS_DATA } from "../data/projects";
 
 const PROJECT_FILTERS = ["All", "SaaS & Desktop", "Enterprise", "Mobile"];
@@ -190,13 +191,20 @@ const Home = ({ introDone = true }) => {
 
               <motion.div
                 variants={itemVariants}
-                style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center", marginBottom: "2.5rem" }}
+                style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", alignItems: "center", marginBottom: "2.5rem" }}
               >
                 <button type="button" onClick={() => scrollToSection("resume-section")} className="btn-primary">
                   <FileText size={16} /> View Resume <ArrowUpRight size={16} />
                 </button>
                 <button type="button" onClick={() => scrollToSection("project")} className="btn-ghost">
                   Selected Work <ArrowDownRight size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("play")}
+                  className="btn-play-entry"
+                >
+                  <Gamepad2 size={16} /> Let&apos;s Play
                 </button>
               </motion.div>
 
@@ -359,6 +367,10 @@ const Home = ({ introDone = true }) => {
 
         <ProjectDrawer project={activeProject} onClose={() => setActiveProject(null)} />
 
+        <section id="play">
+          <PlayArena />
+        </section>
+
         <Resume />
 
         <section id="testimonials">
@@ -453,6 +465,34 @@ const Home = ({ introDone = true }) => {
           background: rgba(255, 77, 45, 0.14);
           border-color: var(--primary);
           color: var(--text-primary);
+        }
+        .btn-play-entry {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.85rem 1.5rem;
+          border-radius: 999px;
+          background: rgba(255, 77, 45, 0.12);
+          border: 1px solid rgba(255, 77, 45, 0.45);
+          color: var(--text-primary);
+          font-family: var(--font-heading);
+          font-size: 0.92rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: var(--transition);
+        }
+        .btn-play-entry svg {
+          color: var(--primary);
+        }
+        .btn-play-entry:hover {
+          background: var(--primary);
+          border-color: var(--primary);
+          color: #ffffff;
+          transform: translateY(-2px);
+          box-shadow: 0 12px 26px -10px var(--primary-glow);
+        }
+        .btn-play-entry:hover svg {
+          color: #ffffff;
         }
         @media (max-width: 960px) {
           .hero-editorial-grid {

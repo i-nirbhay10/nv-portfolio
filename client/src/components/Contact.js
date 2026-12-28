@@ -100,7 +100,7 @@ const Contact = () => {
     <div className="container">
       <div className="section-header">
         <div>
-          <span className="section-index">08 / CONTACT</span>
+          <span className="section-index">09 / CONTACT</span>
           <h2 className="section-title">
             Start a{" "}
             <span className="font-serif-italic" style={{ color: "var(--primary)" }}>

@@ -36,6 +36,7 @@ const Footer = () => {
               <FooterLink to="about">About</FooterLink>
               <FooterLink to="skills">Stack</FooterLink>
               <FooterLink to="project">Selected Work</FooterLink>
+              <FooterLink to="play">Let&apos;s Play</FooterLink>
               <FooterLink to="resume-section">Resume</FooterLink>
               <FooterLink to="contact">Contact</FooterLink>
             </div>
