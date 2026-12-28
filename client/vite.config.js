@@ -5,9 +5,11 @@ export default defineConfig({
   plugins: [
     {
       name: "treat-js-files-as-jsx",
+      enforce: "pre",
       async transform(code, id) {
-        if (!id.match(/src[\\/].*\.js$/)) return null;
-        return transformWithEsbuild(code, id, {
+        const cleanId = id.split("?")[0];
+        if (!cleanId.match(/src[\\/].*\.js$/)) return null;
+        return transformWithEsbuild(code, cleanId, {
           loader: "jsx",
           jsx: "automatic",
         });
@@ -15,6 +17,11 @@ export default defineConfig({
     },
     react(),
   ],
+  esbuild: {
+    loader: "jsx",
+    include: /src[\\/].*\.jsx?$/,
+    exclude: [],
+  },
   optimizeDeps: {
     esbuildOptions: {
       loader: {
